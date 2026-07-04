@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Mubeen Tahir — Portfolio | Software Tester &amp; Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0505;
+    --surface:#160d0e;
+    --surface-2:#1e1213;
+    --line:#3a1a1d;
+    --text:#f0e6e6;
+    --muted:#9a8688;
+    --mint:#c1272d;
+    --mint-dim:#c1272d22;
+    --violet:#7a1f24;
+    --violet-dim:#7a1f2444;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--mint); color:#04140f;}
+
+  a{color:inherit;text-decoration:none;}
+
+  #particle-canvas{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.6;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,14,20,.55);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-size:15px;
+    letter-spacing:.02em;
+    color:var(--mint);
+  }
+  .logo span{color:var(--muted);}
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--mint);}
+
+  /* HERO */
+  header.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding-top:90px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:56px;
+    align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--mint);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px;height:8px;border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 12px 2px var(--mint);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.35;}
+  }
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+  }
+  h1.name .accent{
+    background:linear-gradient(100deg,var(--mint),var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--muted);
+    margin-top:18px;
+    line-height:1.8;
+  }
+  .role-line b{color:var(--text);font-weight:500;}
+  .hero-copy{
+    margin-top:22px;
+    max-width:520px;
+    color:var(--muted);
+    font-size:15.5px;
+    line-height:1.75;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:34px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:13px 22px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    transition:all .25s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--mint);
+    color:#04140f;
+    border-color:var(--mint);
+    font-weight:600;
+  }
+  .btn-primary:hover{
+    box-shadow:0 0 24px var(--mint-dim);
+    transform:translateY(-2px);
+  }
+  .btn-ghost:hover{
+    border-color:var(--mint);
+    color:var(--mint);
+    transform:translateY(-2px);
+  }
+
+  /* 3D floating card */
+  .stage{
+    perspective:1200px;
+    display:flex;
+    justify-content:center;
+  }
+  .card3d{
+    position:relative;
+    width:320px;
+    height:400px;
+    transform-style:preserve-3d;
+    animation:float 6s ease-in-out infinite;
+    transition:transform .12s ease-out;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0px) rotateX(4deg) rotateY(-6deg); }
+    50%{ transform: translateY(-18px) rotateX(-2deg) rotateY(6deg); }
+  }
+  .card-photo{
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 40px 80px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;
+    transform:translateZ(40px);
+  }
+  .card-photo img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(1.05) contrast(1.05);
+  }
+  .card-photo::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 45%, rgba(10,14,20,.92) 100%);
+  }
+  .card-tag{
+    position:absolute;
+    bottom:18px; left:18px; right:18px;
+    z-index:2;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--mint);
+  }
+  .card-tag .role{color:var(--text);font-size:14px;font-weight:500;display:block;margin-top:3px;}
+
+  .ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .ring1{
+    width:380px;height:380px;
+    top:-30px; left:-30px;
+    transform:translateZ(-60px) rotateX(70deg);
+    border-color:var(--mint-dim);
+  }
+  .ring2{
+    width:440px;height:440px;
+    top:-60px; left:-60px;
+    transform:translateZ(-100px) rotateX(70deg) rotate(35deg);
+    border-color:var(--violet-dim);
+  }
+  .chip{
+    position:absolute;
+    font-family:var(--font-mono);
+    font-size:11px;
+    padding:7px 12px;
+    border-radius:20px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    transform:translateZ(70px);
+    white-space:nowrap;
+    animation:orbit 8s ease-in-out infinite;
+  }
+  .chip1{ top:6%; right:-14%; animation-delay:0s; color:var(--mint);}
+  .chip2{ bottom:20%; left:-20%; animation-delay:.8s; color:var(--violet);}
+  .chip3{ top:44%; right:-22%; animation-delay:1.6s;}
+  @keyframes orbit{
+    0%,100%{ transform: translateZ(70px) translateY(0); }
+    50%{ transform: translateZ(70px) translateY(-10px); }
+  }
+
+  /* SECTIONS */
+  section{
+    padding:130px 0;
+    position:relative;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:56px;
+  }
+  .section-num{
+    font-family:var(--font-mono);
+    color:var(--mint);
+    font-size:14px;
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    font-size:clamp(26px,3vw,34px);
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,var(--line),transparent);
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:60px;
+  }
+  .about-text p{
+    color:var(--muted);
+    font-size:15.5px;
+    line-height:1.85;
+    margin-bottom:18px;
+  }
+  .about-text strong{color:var(--text);font-weight:600;}
+  .stat-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .stat{
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .stat b{
+    font-family:var(--font-display);
+    font-size:26px;
+    color:var(--mint);
+  }
+  .stat span{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:right;
+    max-width:160px;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .skill-card{
+    background:var(--surface);
+    padding:32px;
+    transition:background .25s;
+  }
+  .skill-card:hover{background:var(--surface-2);}
+  .skill-card h3{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--violet);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:16px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    padding:7px 12px;
+    border-radius:6px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+
+  /* EXPERIENCE */
+  .timeline-item{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:32px;
+    padding-bottom:44px;
+  }
+  .timeline-date{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--muted);
+    padding-top:2px;
+  }
+  .timeline-body h3{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+  }
+  .timeline-body .proj{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--mint);
+    margin:6px 0 16px;
+  }
+  .timeline-body ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .timeline-body li{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.6;
+    padding-left:20px;
+    position:relative;
+  }
+  .timeline-body li::before{
+    content:'›';
+    position:absolute;left:0;top:0;
+    color:var(--violet);
+    font-family:var(--font-mono);
+  }
+
+  /* EDUCATION */
+  .edu-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:28px 32px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .edu-card h3{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .edu-card p{color:var(--muted);font-size:14px;margin-top:6px;}
+  .badge{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--mint);
+    background:var(--mint-dim);
+    border:1px solid var(--mint-dim);
+    padding:8px 14px;
+    border-radius:20px;
+  }
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .contact-card{
+    background:var(--surface);
+    padding:30px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    transition:background .2s;
+  }
+  .contact-card:hover{background:var(--surface-2);}
+  .contact-card .label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .contact-card .value{
+    font-size:15.5px;
+    font-weight:500;
+  }
+  .contact-card.link .value{color:var(--mint);}
+
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .stage{order:-1;margin-bottom:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .timeline-item{grid-template-columns:1fr;gap:8px;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .card3d, .chip, .eyebrow::before{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Muhammad Bin<span>.Tahir</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">PORTFOLIO — LAHORE, PAKISTAN</div>
+        <h1 class="name">MUHAMMAD MUBEEN TAHIR<br><span class="accent">tests it, builds it.</span></h1>
+        <div class="role-line">
+          <b>Junior Software Tester</b> · Manual / UI / Smoke &amp; Sanity Testing<br>
+          <b>Full-Stack Web Developer</b> · HTML · CSS · JavaScript · React · Node.js<br>
+          <b>BSCS Student</b> · Bahria University Lahore
+        </div>
+        <p class="hero-copy">
+          I started as a full-stack developer, then moved into software quality assurance —
+          which means I read every interface twice: once as the person who could have built it,
+          and once as the person whose job is to break it.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="https://github.com/Muhammad123t" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/mubeen-tahir-259267318" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="card3d" id="card3d">
+          <div class="ring ring2"></div>
+          <div class="ring ring1"></div>
+          <div class="card-photo">
+            <img src="profile.jpg" alt="Mubeen Tahir">
+            <div class="card-tag">MUHAMMAD MUBEEN TAHIR<span class="role">SQA · Full-Stack Dev</span></div>
+          </div>
+          <div class="chip chip1">✓ Smoke Test</div>
+          <div class="chip chip2">&lt;/&gt; React</div>
+          <div class="chip chip3">✓ Sanity Test</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I began my career as a <strong>Full Stack Developer</strong>, building responsive and user-friendly
+        web interfaces using HTML, CSS, JavaScript, React, PHP and Laravel. That experience gave me a solid
+        foundation in web development, user experience, and responsive design principles.</p>
+        <p>As my career evolved, I transitioned into <strong>Software Quality Assurance and Testing</strong>,
+        focusing on UI Responsiveness Testing, Smoke Testing, and Sanity Testing. My responsibilities included
+        validating user interfaces across different devices and browsers, ensuring build stability, verifying
+        core functionalities after deployments, and reporting defects to maintain high-quality software standards.</p>
+        <p>Currently, I work as a <strong>Junior Software Tester (Freelance)</strong>, providing testing services
+        for web applications and contributing to part-time projects. Through these opportunities, I continue to
+        strengthen my analytical skills, attention to detail, and understanding of software quality processes.</p>
+        <p>Alongside my professional work, I'm pursuing a <strong>BSCS at Bahria University</strong>, currently in
+        my 6th semester. Balancing academics with practical industry experience has helped me develop both
+        technical expertise and a strong problem-solving mindset — understanding products from both a development
+        and a quality-assurance perspective.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><b>100+</b><span>Defect tickets logged &amp; tracked on Jira</span></div>
+        <div class="stat"><b>2</b><span>Disciplines — development &amp; QA</span></div>
+        <div class="stat"><b>6th</b><span>Semester, BSCS, Bahria University</span></div>
+        <div class="stat"><b>Agile</b><span>&amp; Waterfall project experience</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Core Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Testing Expertise</h3>
+        <div class="tag-row">
+          <span class="tag">Functional Testing</span>
+          <span class="tag">Non-Functional (Perf/Load/Stress)</span>
+          <span class="tag">Exploratory Testing</span>
+          <span class="tag">Smoke &amp; Sanity</span>
+          <span class="tag">Regression Testing</span>
+          <span class="tag">UI &amp; UX Testing</span>
+          <span class="tag">SDLC &amp; STLC</span>
+          <span class="tag">Defect / Bug Life Cycle</span>
+          <span class="tag">Web Testing</span>
+          <span class="tag">Cross-Browser Testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Programming &amp; Development</h3>
+        <div class="tag-row">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Laravel</span>
+          <span class="tag">Basic SQL (backend validation)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Documentation</h3>
+        <div class="tag-row">
+          <span class="tag">Test Reports</span>
+          <span class="tag">Test Case Design</span>
+          <span class="tag">Test Scenario Creation</span>
+          <span class="tag">Bug Reporting &amp; Defect Tracking</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Methodologies</h3>
+        <div class="tag-row">
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">Waterfall</span>
+          <span class="tag">Quality Assurance (QA)</span>
+          <span class="tag">Web Application Testing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">CURRENT</div>
+      <div class="timeline-body">
+        <h3>SQA Engineer</h3>
+        <div class="proj">Project — FindcoWorks</div>
+        <ul>
+          <li>Performed functional, regression, smoke, and integration testing for web applications.</li>
+          <li>Designed and maintained test cases and logged 100+ defect tickets on Jira.</li>
+          <li>Collaborated with cross-functional teams in an Agile/Scrum environment to deliver timely, high-quality releases.</li>
+          <li>Conducted API testing using browser developer tools, cross-browser/device testing, and SQL-based backend verification.</li>
+          <li>Validated UI/UX consistency, usability, and responsiveness across multiple platforms.</li>
+          <li>Prepared detailed test reports and provided actionable insights to reduce defect leakage and improve product quality.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <h3>Bahria University, Lahore Campus</h3>
+        <p>Bachelor of Science in Computer Science (BSCS)</p>
+      </div>
+      <div class="badge">6th Semester · In Progress</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card link">
+        <span class="label">Email</span>
+        <a class="value" href="mailto:tahirmubeen676@gmail.com">tahirmubeen676@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">Location</span>
+        <span class="value">Johar Town, Lahore, Pakistan</span>
+      </div>
+      <div class="contact-card link">
+        <span class="label">GitHub</span>
+        <a class="value" href="https://github.com/Muhammad123t" target="_blank" rel="noopener">github.com/Muhammad123t</a>
+      </div>
+      <div class="contact-card link">
+        <span class="label">LinkedIn</span>
+        <a class="value" href="https://www.linkedin.com/in/mubeen-tahir-259267318" target="_blank" rel="noopener">linkedin.com/in/mubeen-tahir-259267318</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>© 2026 Muhammad Mubeen Tahir — Portfolio · built with HTML, CSS &amp; JavaScript</footer>
+
+<script>
+  // ambient particle field
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight * (document.body.scrollHeight / window.innerHeight);
+    canvas.height = window.innerHeight; // keep canvas fixed-height for perf, positioned fixed
+  }
+
+  function initParticles(){
+    particles = [];
+    const count = Math.min(70, Math.floor(window.innerWidth / 18));
+    for(let i=0;i<count;i++){
+      particles.push({
+        x: Math.random()*window.innerWidth,
+        y: Math.random()*window.innerHeight,
+        r: Math.random()*1.6 + 0.4,
+        vy: Math.random()*0.25 + 0.05,
+        vx: (Math.random()-0.5)*0.15,
+        hue: Math.random() > 0.5 ? '0,229,160' : '124,92,255',
+        alpha: Math.random()*0.5 + 0.15
+      });
+    }
+  }
+
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.y -= p.vy;
+      p.x += p.vx;
+      if(p.y < -10) p.y = window.innerHeight + 10;
+      if(p.x < -10) p.x = window.innerWidth + 10;
+      if(p.x > window.innerWidth+10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${p.hue},${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', ()=>{ resize(); });
+  resize();
+  initParticles();
+  tick();
+
+  // 3D tilt on the hero card, following the pointer
+  const card = document.getElementById('card3d');
+  const stage = card.parentElement;
+  stage.addEventListener('mousemove', (e)=>{
+    const rect = stage.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.animationPlayState = 'paused';
+    card.style.transform = `rotateX(${(-py*16).toFixed(2)}deg) rotateY(${(px*22).toFixed(2)}deg)`;
+  });
+  stage.addEventListener('mouseleave', ()=>{
+    card.style.animationPlayState = 'running';
+    card.style.transform = '';
+  });
+</script>
+
+</body>
+</html>
